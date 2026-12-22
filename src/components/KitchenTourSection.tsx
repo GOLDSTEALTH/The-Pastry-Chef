@@ -122,7 +122,7 @@ export function KitchenTourSection() {
                 </p>
               </div>
             </div>
-            <figcaption className="mt-3.5 flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-[var(--ink-alt-muted)]">
+            <figcaption className="mt-3.5 flex flex-col items-center gap-1 text-center text-[10px] uppercase tracking-[0.26em] text-[var(--ink-alt-muted)] sm:flex-row sm:justify-between sm:text-left">
               <span>The Open Kitchen Pass · Concept Preview</span>
               <span>Evening Tasting Setting</span>
             </figcaption>
@@ -133,20 +133,23 @@ export function KitchenTourSection() {
             {tourSteps.map((step) => (
               <div
                 key={step.number}
-                className="group relative border-b border-[var(--border-alt)] py-10 md:px-9 md:py-12 first:md:pl-0 last:md:pr-0"
+                className="group relative border-b border-[var(--border-alt)] py-10 text-center md:px-9 md:py-12 md:text-left first:md:pl-0 last:md:pr-0"
               >
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.3em]">
+                <div className="flex items-center justify-center gap-2.5 text-[10px] uppercase tracking-[0.3em] md:justify-between">
                   <span className="text-[var(--accent)]">{step.number}.</span>
+                  <span aria-hidden="true" className="text-[var(--accent)]/60 md:hidden">
+                    ·
+                  </span>
                   <span className="text-[var(--ink-alt-muted)]">
                     {step.label}
                   </span>
                 </div>
 
-                <h3 className="mt-7 font-serif text-[30px] leading-[1.12] font-light tracking-[-0.01em] transition-colors duration-300 group-hover:text-[var(--accent)]">
+                <h3 className="mt-5 font-serif text-[30px] leading-[1.12] font-light tracking-[-0.01em] transition-colors duration-300 group-hover:text-[var(--accent)] md:mt-7">
                   {step.title}
                 </h3>
 
-                <p className="mt-4 text-[14px] leading-[1.85] font-light text-[var(--ink-alt-muted)]">
+                <p className="mx-auto mt-3.5 max-w-md text-[14px] leading-[1.85] font-light text-[var(--ink-alt-muted)] md:mx-0 md:mt-4 md:max-w-none">
                   {step.description}
                 </p>
               </div>
@@ -154,22 +157,22 @@ export function KitchenTourSection() {
           </div>
 
           {/* Next Weekly Session Card */}
-          <div className="mt-16 border border-[var(--border-alt)] bg-[var(--surface-alt-subtle)] p-8 sm:p-12 lg:p-14">
-            <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
-              <div className="space-y-4">
+          <div className="mt-14 border border-[var(--border-alt)] bg-[var(--surface-alt-subtle)] p-7 sm:p-10 md:mt-16 lg:p-14">
+            <div className="flex flex-col items-center justify-between gap-8 text-center lg:flex-row lg:items-center lg:gap-10 lg:text-left">
+              <div className="space-y-3.5 sm:space-y-4">
                 <p className="text-[10px] uppercase tracking-[0.34em] text-[var(--accent)]">
                   Next Weekly Session
                 </p>
-                <h3 className="font-serif text-[30px] leading-[1.15] font-light sm:text-[38px]">
+                <h3 className="font-serif text-[30px] leading-[1.15] font-light text-balance sm:text-[38px]">
                   Come See the Kitchen at Work
                 </h3>
-                <p className="text-[12px] uppercase tracking-[0.24em] text-[var(--ink-alt-muted)]">
+                <p className="mx-auto max-w-md text-[11px] leading-[1.9] uppercase tracking-[0.22em] text-[var(--ink-alt-muted)] sm:text-[12px] sm:tracking-[0.24em] lg:mx-0 lg:max-w-none">
                   Limited to 8 Guests &nbsp;·&nbsp; Complimentary Tasting Walk
                   &nbsp;·&nbsp; By Reservation
                 </p>
               </div>
 
-              <div className="flex shrink-0 flex-col items-start gap-3 sm:flex-row sm:items-center lg:flex-col lg:items-end">
+              <div className="flex shrink-0 flex-col items-center gap-3 lg:items-end">
                 <button
                   type="button"
                   onClick={handleOpen}

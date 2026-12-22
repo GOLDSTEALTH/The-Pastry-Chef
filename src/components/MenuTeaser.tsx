@@ -35,20 +35,20 @@ export function MenuTeaser() {
     >
       <div className="mx-auto max-w-[1320px]">
         {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-8 border-b border-[var(--border-primary)] pb-12 md:flex-row md:items-end">
+        <div className="flex flex-col items-center justify-between gap-6 border-b border-[var(--border-primary)] pb-12 text-center md:flex-row md:items-end md:gap-8 md:text-left">
           <div className="max-w-xl">
-            <div className="mb-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[var(--accent)]">
+            <div className="mb-5 flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[var(--accent)] md:mb-6 md:justify-start">
               <span>02</span>
               <span className="h-px w-10 bg-[var(--accent)]/60" />
               <span>From the Kitchen</span>
             </div>
-            <h2 className="font-serif text-[38px] leading-[1.08] font-light tracking-[-0.015em] sm:text-[50px]">
+            <h2 className="font-serif text-[36px] leading-[1.08] font-light tracking-[-0.015em] text-balance sm:text-[50px]">
               Three Things We{" "}
               <em className="font-light text-[var(--accent)]">Do Best</em>
             </h2>
           </div>
 
-          <p className="max-w-sm text-[14px] leading-[1.8] font-light text-[var(--ink-primary-muted)]">
+          <p className="mx-auto max-w-sm text-[14px] leading-[1.8] font-light text-[var(--ink-primary-muted)] md:mx-0">
             Everything leaves the oven in small batches. Our bakes shift with
             the season and what is coming off the bench that week.
           </p>
@@ -82,7 +82,7 @@ export function MenuTeaser() {
               </div>
 
               {/* Category caption & animated hairline */}
-              <div className="relative pt-6">
+              <div className="relative pt-6 text-center md:text-left">
                 <div className="relative h-px w-full bg-[var(--border-primary)]">
                   <span className="absolute top-0 left-0 h-px w-0 bg-[var(--accent)] transition-all duration-500 group-hover:w-full" />
                 </div>
@@ -95,7 +95,7 @@ export function MenuTeaser() {
                   {item.category}
                 </h3>
 
-                <p className="mt-3 text-[14px] leading-[1.75] font-light text-[var(--ink-primary-muted)]">
+                <p className="mx-auto mt-3 max-w-sm text-[14px] leading-[1.75] font-light text-[var(--ink-primary-muted)] md:mx-0 md:max-w-none">
                   {item.caption}
                 </p>
               </div>

@@ -7,58 +7,58 @@ export function PhilosophySection() {
       className="snap-lock-start relative border-t border-[var(--border-primary)] bg-[var(--surface-primary)] px-6 py-14 text-[var(--ink-primary)] md:px-12 md:py-16 lg:flex lg:min-h-[calc(100svh-76px)] lg:items-center lg:px-16 lg:py-10"
     >
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-        {/* Asymmetric Editorial Narrative */}
-        <div className="lg:col-span-6 lg:pr-4">
-          <div className="mb-4 flex items-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[var(--accent)]">
+        {/* Asymmetric Editorial Narrative (centered on mobile for symmetry) */}
+        <div className="text-center lg:col-span-6 lg:pr-4 lg:text-left">
+          <div className="mb-4 flex items-center justify-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[var(--accent)] lg:justify-start">
             <span>01</span>
             <span className="h-px w-10 bg-[var(--accent)]/60" />
             <span>The Bakehouse</span>
           </div>
 
-          <h2 className="font-serif text-[34px] leading-[1.06] font-light tracking-[-0.015em] sm:text-[42px] lg:text-[46px]">
+          <h2 className="font-serif text-[34px] leading-[1.06] font-light tracking-[-0.015em] text-balance sm:text-[42px] lg:text-[46px]">
             Baked fresh{" "}
             <em className="font-light text-[var(--accent)]">in the open</em>,
             never behind closed doors.
           </h2>
 
-          <div className="mt-5 h-px w-16 bg-[var(--border-primary)]" />
+          <div className="mx-auto mt-5 h-px w-16 bg-[var(--border-primary)] lg:mx-0" />
 
-          <p className="mt-5 max-w-xl text-[14px] leading-[1.75] font-light text-[var(--ink-primary-muted)]">
+          <p className="mx-auto mt-5 max-w-xl text-[14px] leading-[1.75] font-light text-[var(--ink-primary-muted)] lg:mx-0">
             Safeena’s kitchen runs around a single marble bench—working with
             real butter, tempered chocolate, and slow-rested doughs. Everything
             is baked in small batches so each crust, layer, and glaze gets the
             time it needs.
           </p>
 
-          <p className="mt-3.5 max-w-xl text-[14px] leading-[1.75] font-light text-[var(--ink-primary-muted)]">
+          <p className="mx-auto mt-3.5 max-w-xl text-[14px] leading-[1.75] font-light text-[var(--ink-primary-muted)] lg:mx-0">
             Once a week, we welcome a small group straight into the kitchen to
             watch the ovens, smell the morning trays, and taste what is coming
             off the bench.
           </p>
 
-          {/* Editorial metadata ledger */}
-          <dl className="mt-7 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-[var(--border-primary)] pt-5 sm:grid-cols-3">
+          {/* Editorial metadata ledger — balanced 3-up row on mobile */}
+          <dl className="mt-7 grid grid-cols-3 gap-x-3 gap-y-4 border-t border-[var(--border-primary)] pt-5 text-center sm:gap-x-8 lg:text-left">
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.28em] text-[var(--ink-primary-muted)]">
+              <dt className="text-[9px] uppercase tracking-[0.24em] text-[var(--ink-primary-muted)] sm:text-[10px] sm:tracking-[0.28em]">
                 Format
               </dt>
-              <dd className="mt-1 font-serif text-xl font-normal">
+              <dd className="mt-1 font-serif text-[17px] leading-tight font-normal sm:text-xl">
                 Open Kitchen
               </dd>
             </div>
             <div>
-              <dt className="text-[10px] uppercase tracking-[0.28em] text-[var(--ink-primary-muted)]">
+              <dt className="text-[9px] uppercase tracking-[0.24em] text-[var(--ink-primary-muted)] sm:text-[10px] sm:tracking-[0.28em]">
                 Production
               </dt>
-              <dd className="mt-1 font-serif text-xl font-normal">
+              <dd className="mt-1 font-serif text-[17px] leading-tight font-normal sm:text-xl">
                 Small Batches
               </dd>
             </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="text-[10px] uppercase tracking-[0.28em] text-[var(--ink-primary-muted)]">
+            <div>
+              <dt className="text-[9px] uppercase tracking-[0.24em] text-[var(--ink-primary-muted)] sm:text-[10px] sm:tracking-[0.28em]">
                 Visits
               </dt>
-              <dd className="mt-1 font-serif text-xl font-normal">
+              <dd className="mt-1 font-serif text-[17px] leading-tight font-normal sm:text-xl">
                 By Booking
               </dd>
             </div>
@@ -88,7 +88,7 @@ export function PhilosophySection() {
               />
             </div>
 
-            <figcaption className="mt-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-[var(--ink-primary-muted)]">
+            <figcaption className="mt-2.5 flex flex-col items-center gap-1 text-center text-[10px] uppercase tracking-[0.26em] text-[var(--ink-primary-muted)] sm:flex-row sm:justify-between sm:text-left">
               <span>Plate 01 · Concept Preview</span>
               <span>Chef at the Marble Bench</span>
             </figcaption>
