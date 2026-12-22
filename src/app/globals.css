@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
   --color-accent: var(--accent);
 }
 
@@ -123,6 +123,7 @@ html[data-theme="noir"] {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 68px;
+  scrollbar-gutter: stable;
 }
 
 @media (min-width: 768px) {

@@ -9,22 +9,22 @@ const tourSteps = [
     number: "01",
     title: "Warm From the Deck",
     description:
-      "Begin beside the stone ovens as laminated batches emerge—observing aroma, rise, and crust straight from the hearth.",
-    label: "Opening Moment",
+      "Start by the ovens as trays of flaky pastry come out hot—crackling crust, melted butter, and fresh steam.",
+    label: "First Stop",
   },
   {
     number: "02",
     title: "The Marble Bench",
     description:
-      "Step closer to the cool tempering stone for an unhurried look at precision folding, shaping, and quiet craftsmanship.",
-    label: "At the Station",
+      "Watch dough get folded, chocolate get tempered, and sponges get trimmed and stacked by hand.",
+    label: "At the Bench",
   },
   {
     number: "03",
     title: "The Finishing Pass",
     description:
-      "Conclude at the plating pass with complimentary tastings offered directly from the chef’s hands before final service.",
-    label: "Tasting Close",
+      "Finish right at the counter with a free tasting plate passed straight from the chef before it goes out.",
+    label: "Tasting Table",
   },
 ];
 
@@ -66,7 +66,7 @@ export function KitchenTourSection() {
     <>
       <section
         id="kitchen-tour"
-        className="relative overflow-hidden border-t border-[var(--border-alt)] bg-[var(--surface-alt)] px-6 py-24 text-[var(--ink-alt)] md:px-12 md:py-32 lg:px-16 lg:py-40"
+        className="relative overflow-hidden border-t border-[var(--border-alt)] bg-[var(--surface-alt)] px-6 py-16 text-[var(--ink-alt)] md:px-12 md:py-24 lg:px-16 lg:py-28"
       >
         {/* Subtle background grain */}
         <div
@@ -75,54 +75,61 @@ export function KitchenTourSection() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px]">
-          {/* Editorial Header */}
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-7 inline-flex items-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[var(--accent)]">
-              <span className="h-px w-8 bg-[var(--accent)]/60" />
-              <span>03 · Signature Experience</span>
-              <span className="h-px w-8 bg-[var(--accent)]/60" />
-            </div>
-
-            <h2 className="font-serif text-[40px] leading-[1.06] font-light tracking-[-0.015em] sm:text-[54px] lg:text-[62px]">
-              The Weekly{" "}
-              <em className="font-light text-[var(--accent)]">Kitchen Walk</em>
-            </h2>
-
-            <p className="mx-auto mt-7 max-w-2xl text-[15px] leading-[1.9] font-light text-[var(--ink-alt-muted)]">
-              Every week, we pause regular service for a quiet, guided walk
-              through the open kitchen—moving from oven deck to finishing pass
-              with complimentary tastings served along the way.
-            </p>
-          </div>
-
-          {/* Wide Editorial Pass Frame */}
-          <figure className="mt-16">
-            <div className="group relative aspect-[16/9] w-full overflow-hidden border border-[var(--border-alt)] bg-[var(--photo-frame-bg)]">
+          {/* Wide Editorial Pass Frame with Centered Overlay Title & Intro */}
+          <figure>
+            <div className="group relative flex min-h-[380px] w-full items-center justify-center overflow-hidden border border-[var(--border-alt)] bg-[var(--photo-frame-bg)] px-8 py-16 sm:min-h-[440px] sm:px-14 lg:h-[clamp(440px,62svh,580px)]">
               <Image
                 src="/images/kitchen-tour-pass.jpg"
                 alt="Intimate open pastry kitchen pass with honed marble counter, ceramic tasting plate, and softly glowing stone deck oven"
                 fill
                 sizes="(max-width: 1320px) 100vw, 1320px"
-                className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+                className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
               />
+
+              {/* Warm espresso editorial scrim for crisp contrast in both Cream & Noir */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
-                style={{ background: "var(--photo-vignette)" }}
+                style={{
+                  background:
+                    "radial-gradient(ellipse 76% 72% at 50% 50%, rgba(14, 11, 9, 0.64) 0%, rgba(14, 11, 9, 0.45) 56%, rgba(14, 11, 9, 0.68) 100%)",
+                }}
               />
+
+              {/* Architectural inner hairline frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-4 border border-white/20 md:inset-6"
+                className="pointer-events-none absolute inset-3.5 border border-[#f5efe6]/25 transition-all duration-700 group-hover:inset-5 sm:inset-5 md:inset-6 md:group-hover:inset-7"
               />
+
+              {/* Centered Editorial Header */}
+              <div className="relative z-10 mx-auto max-w-2xl text-center text-[#f5efe6]">
+                <div className="mb-6 inline-flex items-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[#d4af6a]">
+                  <span className="h-px w-8 bg-[#d4af6a]/70" />
+                  <span>03 · Open Kitchen</span>
+                  <span className="h-px w-8 bg-[#d4af6a]/70" />
+                </div>
+
+                <h2 className="font-serif text-[38px] leading-[1.05] font-light tracking-[-0.015em] sm:text-[54px] lg:text-[64px]">
+                  The Weekly{" "}
+                  <em className="font-light text-[#d4af6a]">Kitchen Walk</em>
+                </h2>
+
+                <p className="mx-auto mt-6 max-w-xl text-balance text-[14px] leading-[1.85] font-light text-[#f5efe6]/88 sm:text-[15.5px]">
+                  Once a week, we open the kitchen for a relaxed walk from the
+                  ovens to the pastry bench—with warm, free tastings along the
+                  way.
+                </p>
+              </div>
             </div>
-            <figcaption className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-[var(--ink-alt-muted)]">
+            <figcaption className="mt-3.5 flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-[var(--ink-alt-muted)]">
               <span>The Open Kitchen Pass · Concept Preview</span>
               <span>Evening Tasting Setting</span>
             </figcaption>
           </figure>
 
           {/* 3-Step Journey */}
-          <div className="mt-16 grid grid-cols-1 border-t border-[var(--border-alt)] md:grid-cols-3 md:divide-x md:divide-[var(--border-alt)]">
+          <div className="mt-14 grid grid-cols-1 border-t border-[var(--border-alt)] md:grid-cols-3 md:divide-x md:divide-[var(--border-alt)]">
             {tourSteps.map((step) => (
               <div
                 key={step.number}
@@ -154,7 +161,7 @@ export function KitchenTourSection() {
                   Next Weekly Session
                 </p>
                 <h3 className="font-serif text-[30px] leading-[1.15] font-light sm:text-[38px]">
-                  An Intimate Tasting Walk Through the Atelier
+                  Come See the Kitchen at Work
                 </h3>
                 <p className="text-[12px] uppercase tracking-[0.24em] text-[var(--ink-alt-muted)]">
                   Limited to 8 Guests &nbsp;·&nbsp; Complimentary Tasting Walk
@@ -224,7 +231,7 @@ export function KitchenTourSection() {
                 </div>
 
                 <p className="mt-6 text-[10px] uppercase tracking-[0.34em] text-[var(--accent)]">
-                  Request Recorded · Preview Mode
+                  Spot Requested
                 </p>
                 <h3
                   id="invite-modal-title"
@@ -233,10 +240,9 @@ export function KitchenTourSection() {
                   Thank you, {name || "Guest"}
                 </h3>
                 <p className="mx-auto mt-4 max-w-sm text-[14px] leading-[1.8] font-light text-[var(--modal-muted)]">
-                  Your inquiry for {guests}{" "}
-                  {guests === "1" ? "guest" : "guests"} has been captured in
-                  this client-side preview. When live, our concierge will reply
-                  via {contact || "your contact details"}.
+                  We have noted your request for {guests}{" "}
+                  {guests === "1" ? "guest" : "guests"}. We will reply with
+                  upcoming dates via {contact || "your contact details"}.
                 </p>
 
                 <button
@@ -244,7 +250,7 @@ export function KitchenTourSection() {
                   onClick={handleClose}
                   className="mt-8 border border-[var(--modal-border)] px-8 py-3 text-[11px] uppercase tracking-[0.26em] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
-                  Return to Atelier
+                  Back to Page
                 </button>
               </div>
             ) : (
@@ -259,8 +265,8 @@ export function KitchenTourSection() {
                   Request an Invitation
                 </h3>
                 <p className="mt-3 text-[13px] leading-[1.75] font-light text-[var(--modal-muted)]">
-                  Share your preferred contact details below. This MVP modal
-                  confirms locally without sending data.
+                  Leave your name and contact details below and we will confirm
+                  the next open kitchen date.
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">

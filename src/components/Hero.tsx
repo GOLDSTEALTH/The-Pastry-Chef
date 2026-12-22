@@ -59,14 +59,14 @@ export function Hero() {
         className="pointer-events-none absolute top-[54%] left-10 hidden -translate-y-1/2 -rotate-90 text-[10px] uppercase tracking-[0.38em] text-[var(--hero-muted)] lg:block"
         style={{ opacity: "calc(var(--hero-frame-opacity, 1) * 0.65)" }}
       >
-        Edition I · Monograph Preview
+        Small-Batch Baking
       </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-[54%] right-10 hidden -translate-y-1/2 rotate-90 text-[10px] uppercase tracking-[0.38em] text-[var(--hero-muted)] lg:block"
         style={{ opacity: "calc(var(--hero-frame-opacity, 1) * 0.65)" }}
       >
-        Open-Atelier Patisserie
+        Hand-Finished Daily
       </div>
 
       {/* Centered Editorial Layout Stack */}
@@ -79,7 +79,7 @@ export function Hero() {
           }}
         >
           <span className="h-px w-8 bg-[var(--accent)]/60" />
-          <span>Private Studio · Est. Atelier</span>
+          <span>Artisan Bakehouse · Open Kitchen</span>
           <span className="h-px w-8 bg-[var(--accent)]/60" />
         </div>
 
@@ -109,7 +109,7 @@ export function Hero() {
             transform: "translate3d(0, calc(var(--hero-p, 0) * -22px), 0)",
           }}
         >
-          Haute Patisserie · Bespoke Commissions · Weekly Kitchen Walk
+          Fine Pastry · Custom Cakes · Weekly Kitchen Tour
         </p>
 
         <div

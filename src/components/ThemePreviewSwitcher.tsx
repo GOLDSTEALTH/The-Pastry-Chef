@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 type ThemeMode = "cream" | "noir";
@@ -10,32 +10,51 @@ interface ThemeToggleProps {
   className?: string;
 }
 
+const THEME_EVENT = "safeena-theme-change";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    observer.disconnect();
+  };
+}
+
+function getClientTheme(): ThemeMode {
+  return document.documentElement.dataset.theme === "noir" ? "noir" : "cream";
+}
+
+function getServerTheme(): ThemeMode {
+  return "cream";
+}
+
 export function ThemePreviewSwitcher({
   compact = false,
   className = "",
 }: ThemeToggleProps) {
-  const [theme, setTheme] = useState<ThemeMode>("cream");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const current =
-      document.documentElement.dataset.theme === "noir" ? "noir" : "cream";
-    setTheme(current);
-    setMounted(true);
-  }, []);
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getClientTheme,
+    getServerTheme,
+  );
 
   const toggleTheme = () => {
     const next: ThemeMode = theme === "cream" ? "noir" : "cream";
-    setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
       localStorage.setItem("safeena-theme", next);
     } catch {
       // Ignore storage errors in restricted contexts
     }
+    window.dispatchEvent(new Event(THEME_EVENT));
   };
 
-  const isDark = mounted ? theme === "noir" : false;
+  const isDark = theme === "noir";
   const label = isDark ? "Cream" : "Noir";
   const ariaLabel = isDark
     ? "Switch to Cream light mode"

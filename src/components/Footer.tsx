@@ -36,8 +36,8 @@ export function Footer() {
         </a>
 
         <p className="mt-7 text-[11px] uppercase tracking-[0.28em] text-[var(--ink-alt-muted)]">
-          Private Atelier Studio &nbsp;·&nbsp; Hours &amp; Location Shared Upon
-          Appointment
+          Private Bakehouse &nbsp;·&nbsp; Hours &amp; Address Shared After
+          Booking
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-8">

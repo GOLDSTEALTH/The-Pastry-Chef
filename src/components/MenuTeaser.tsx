@@ -5,7 +5,7 @@ const lookbookItems = [
     index: "01",
     category: "Signature Entremets",
     caption:
-      "Layered architectural silhouettes composed for restraint and finish.",
+      "Layered mousse cakes built with soft sponge, crisp bases, and clean hand-poured glazes.",
     image: "/images/lookbook-entremets.jpg",
     alt: "Sculpted dark espresso velvet entremet pastry on a matte ceramic pedestal",
   },
@@ -13,7 +13,7 @@ const lookbookItems = [
     index: "02",
     category: "Laminated Viennoiserie",
     caption:
-      "Patiently rested dough, razor-clean honeycomb, and warm hearth crust.",
+      "Butter-layered croissants and morning pastries folded by hand, rested overnight, and baked golden.",
     image: "/images/lookbook-viennoiserie.jpg",
     alt: "Artisanal golden laminated croissant sliced open to display honeycomb layers",
   },
@@ -21,7 +21,7 @@ const lookbookItems = [
     index: "03",
     category: "Bespoke Commissions",
     caption:
-      "Private celebration pieces drafted individually for the table and moment.",
+      "Custom celebration and wedding cakes baked to order and finished by hand for your table.",
     image: "/images/lookbook-bespoke.jpg",
     alt: "Minimalist sculptural two-tier alabaster bespoke celebration cake on a travertine plinth",
   },
@@ -40,17 +40,17 @@ export function MenuTeaser() {
             <div className="mb-6 flex items-center gap-4 text-[10px] uppercase tracking-[0.36em] text-[var(--accent)]">
               <span>02</span>
               <span className="h-px w-10 bg-[var(--accent)]/60" />
-              <span>Lookbook Preview</span>
+              <span>From the Kitchen</span>
             </div>
             <h2 className="font-serif text-[38px] leading-[1.08] font-light tracking-[-0.015em] sm:text-[50px]">
-              Three Disciplines of{" "}
-              <em className="font-light text-[var(--accent)]">the Bench</em>
+              Three Things We{" "}
+              <em className="font-light text-[var(--accent)]">Do Best</em>
             </h2>
           </div>
 
           <p className="max-w-sm text-[14px] leading-[1.8] font-light text-[var(--ink-primary-muted)]">
-            A visual prelude to the seasonal repertoire. Final compositions and
-            tasting releases are curated exclusively per calendar cycle.
+            Everything leaves the oven in small batches. Our bakes shift with
+            the season and what is coming off the bench that week.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export function MenuTeaser() {
                 </div>
 
                 <p className="mt-5 text-[10px] uppercase tracking-[0.3em] text-[var(--accent)]">
-                  {item.index} / {item.category}
+                  Discipline {item.index}
                 </p>
 
                 <h3 className="mt-2 font-serif text-[26px] leading-[1.15] font-normal tracking-[-0.01em]">

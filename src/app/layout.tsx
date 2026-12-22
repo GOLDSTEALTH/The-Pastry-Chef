@@ -6,14 +6,14 @@ const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500"],
-  variable: "--font-sans",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -23,18 +23,12 @@ export const metadata: Metadata = {
     "Haute Patisserie · Bespoke Commissions · Weekly Kitchen Walk. An intimate open-atelier pastry studio.",
 };
 
-// Synchronously sets data-theme before paint to avoid flashing the wrong mode
+// Synchronously sets data-theme before paint; defaults to cream unless user saved noir
 const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('safeena-theme');
-    if (saved === 'cream' || saved === 'noir') {
-      document.documentElement.dataset.theme = saved;
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.dataset.theme = 'noir';
-    } else {
-      document.documentElement.dataset.theme = 'cream';
-    }
+    document.documentElement.dataset.theme = saved === 'noir' ? 'noir' : 'cream';
   } catch (e) {
     document.documentElement.dataset.theme = 'cream';
   }
@@ -51,7 +45,7 @@ export default function RootLayout({
       lang="en"
       data-theme="cream"
       suppressHydrationWarning
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} scroll-smooth antialiased`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
