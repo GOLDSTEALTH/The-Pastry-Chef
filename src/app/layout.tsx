@@ -17,10 +17,38 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://the-pastry-chef.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Safeena — The Pastry Chef",
   description:
-    "Haute Patisserie · Bespoke Commissions · Weekly Kitchen Walk. An intimate open-atelier pastry studio.",
+    "Fine Pastry · Custom Cakes · Weekly Kitchen Tour. An intimate open-kitchen bakehouse.",
+  openGraph: {
+    title: "Safeena — The Pastry Chef",
+    description:
+      "Fine Pastry · Custom Cakes · Weekly Kitchen Tour. An intimate open-kitchen bakehouse.",
+    url: "/",
+    siteName: "Safeena — The Pastry Chef",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-atelier.jpg",
+        alt: "Safeena — The Pastry Chef marble pastry bench and open kitchen",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Safeena — The Pastry Chef",
+    description:
+      "Fine Pastry · Custom Cakes · Weekly Kitchen Tour. An intimate open-kitchen bakehouse.",
+    images: ["/images/hero-atelier.jpg"],
+  },
 };
 
 // Synchronously sets data-theme before paint; defaults to cream unless user saved noir

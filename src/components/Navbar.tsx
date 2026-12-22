@@ -72,6 +72,14 @@ export function Navbar() {
       bottomEl.style.transform = `translate3d(-50%, ${bottomY - m.bottomH / 2}px, 0) scale(${bottomScale})`;
       bottomEl.style.opacity = "1";
 
+      // Hand off cleanly from the SSR hero lockup in the exact same frame
+      const ssrLockup = document.querySelector<HTMLElement>(
+        "[data-hero-ssr-lockup]",
+      );
+      if (ssrLockup) {
+        ssrLockup.style.visibility = "hidden";
+      }
+
       const navOpacity = clamp((rawP - 0.52) / 0.48, 0, 1);
       if (bgEl) {
         bgEl.style.opacity = navOpacity.toFixed(3);

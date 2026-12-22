@@ -83,20 +83,21 @@ export function Hero() {
           <span className="h-px w-8 bg-[var(--accent)]/60" />
         </div>
 
-        {/* Invisible exact-size layout anchor measured by the morphing Navbar wordmark */}
+        {/* Exact-size wordmark visible on SSR so slow loads never flash blank; handed off to Navbar morph on hydration */}
         <div
+          data-hero-ssr-lockup
           aria-hidden="true"
-          className="pointer-events-none invisible flex flex-col items-center gap-3 select-none sm:gap-4"
+          className="pointer-events-none flex flex-col items-center gap-3 select-none sm:gap-4"
         >
           <span
             data-hero-top-anchor
-            className="font-sans text-[12px] font-light uppercase whitespace-nowrap tracking-[0.42em] pl-[0.42em] sm:text-[13px] md:text-[14px]"
+            className="font-sans text-[12px] font-light uppercase whitespace-nowrap tracking-[0.42em] pl-[0.42em] text-[var(--accent)] sm:text-[13px] md:text-[14px]"
           >
             SAFEENA
           </span>
           <span
             data-hero-bottom-anchor
-            className="font-serif text-[42px] leading-[0.98] font-normal whitespace-nowrap tracking-[-0.02em] sm:text-[62px] md:text-[78px] lg:text-[94px]"
+            className="font-serif text-[42px] leading-[0.98] font-normal whitespace-nowrap tracking-[-0.02em] text-[var(--hero-ink)] sm:text-[62px] md:text-[78px] lg:text-[94px]"
           >
             The Pastry Chef
           </span>
