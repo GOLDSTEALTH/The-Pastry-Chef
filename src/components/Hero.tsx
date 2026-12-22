@@ -72,15 +72,15 @@ export function Hero() {
       {/* Centered Editorial Layout Stack */}
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
         <div
-          className="mb-9 flex items-center gap-4 text-[10px] uppercase tracking-[0.38em] text-[var(--accent)] will-change-transform"
+          className="mb-8 flex items-center justify-center gap-2.5 text-[9px] uppercase whitespace-nowrap tracking-[0.2em] text-[var(--accent)] will-change-transform sm:mb-9 sm:gap-4 sm:text-[10px] sm:tracking-[0.38em]"
           style={{
             opacity: "var(--hero-content-opacity, 1)",
             transform: "translate3d(0, calc(var(--hero-p, 0) * -28px), 0)",
           }}
         >
-          <span className="h-px w-8 bg-[var(--accent)]/60" />
+          <span className="h-px w-5 shrink-0 bg-[var(--accent)]/60 sm:w-8" />
           <span>Artisan Bakehouse · Open Kitchen</span>
-          <span className="h-px w-8 bg-[var(--accent)]/60" />
+          <span className="h-px w-5 shrink-0 bg-[var(--accent)]/60 sm:w-8" />
         </div>
 
         {/* Exact-size wordmark visible on SSR so slow loads never flash blank; handed off to Navbar morph on hydration */}
@@ -104,7 +104,7 @@ export function Hero() {
         </div>
 
         <p
-          className="mt-8 max-w-2xl font-serif text-[17px] font-light italic tracking-[0.04em] text-[var(--hero-muted)] will-change-transform sm:text-[20px]"
+          className="mt-7 max-w-2xl px-2 text-balance font-serif text-[16px] font-light italic tracking-[0.03em] text-[var(--hero-muted)] will-change-transform sm:mt-8 sm:px-0 sm:text-[20px] sm:tracking-[0.04em]"
           style={{
             opacity: "var(--hero-content-opacity, 1)",
             transform: "translate3d(0, calc(var(--hero-p, 0) * -22px), 0)",
